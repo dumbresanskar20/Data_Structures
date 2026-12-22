@@ -1,3 +1,14 @@
+// ////////////////////////////////////////////////////////////////
+//
+// Function Name : SearchFirstOcc
+// Description   : Display First occurance of the given element.
+// Input         : 30
+// Output        : 3
+// Author        : Sanskar Balasaheb Dumbre
+// Date          : 22/12/2026
+//
+// ////////////////////////////////////////////////////////////////
+
 #include<stdio.h>
 #include<stdlib.h>
 
@@ -89,6 +100,4 @@ int main()
     {
         printf("Number is at the Occurance: %d\n", iRet);
     }
-    
-
 }
