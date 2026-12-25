@@ -3,7 +3,7 @@
 
 using namespace std;
 
-#pragma pack(push, 1)
+#pragma pack(1)
 
 struct node
 {
@@ -14,7 +14,7 @@ struct node
 typedef struct node  NODE;
 typedef struct node* PNODE;
 
-#pragma pack(pop)
+#pragma pack(1)
 
 class SinglyCL
 {

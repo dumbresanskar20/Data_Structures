@@ -2,10 +2,10 @@
 //
 // Function Name : DisplayPerfect
 // Description   : Display Perfect Numbers from the Linked List
-// Input         : 11   28    17    41    6    89
-// Output        : 6    28
+// Input         : 11   28   17   41   6   89
+// Output        : 28   6
 // Author        : Sanskar Balasaheb Dumbre
-// Date          : 24/12/2026
+// Date          : 25/12/2026
 //
 // ////////////////////////////////////////////////////////////////
 
@@ -18,20 +18,14 @@ typedef struct node
     struct node *next;
 }NODE, *PNODE, **PPNODE;
 
-void InsertLast(PPNODE first, int iNo)
+void InsertFirst(PPNODE first, int iNo)
 {
     PNODE newn = NULL;
-    PNODE temp = NULL;
 
     newn = (PNODE)malloc(sizeof(NODE));
 
-    if(newn == NULL)
-    {
-        return;
-    }
-
-    newn->data = iNo;
-    newn->next = NULL;
+    newn -> data = iNo;
+    newn -> next = NULL;
 
     if(*first == NULL)
     {
@@ -39,80 +33,73 @@ void InsertLast(PPNODE first, int iNo)
     }
     else
     {
-        temp = *first;
-
-        while(temp->next != NULL)
-        {
-            temp = temp->next;
-        }
-
-        temp->next = newn;
+        newn -> next = *first;
+        *first = newn;
     }
 }
 
-void Display(PNODE first)
+void Display(PNODE head)
 {
-    while(first != NULL)
+    while(head != NULL)
     {
-        printf("%d\t", first->data);
-        first = first->next;
+        printf("%d\t", head -> data);
+        head = head -> next;
     }
 
     printf("\n");
 }
 
-void DisplayPerfect(PNODE first)
+int DisplayPerfect(PNODE head)
 {
+    int iNo = 0;
     int iCnt = 0;
     int iSum = 0;
+    int iCount = 0;
 
-    while(first != NULL)
+    while(head != NULL)
     {
+        iNo = head -> data;
         iSum = 0;
 
-        for(iCnt = 1; iCnt <= first->data / 2; iCnt++)
+        for(iCnt = 1; iCnt <= iNo / 2; iCnt++)
         {
-            if(first->data % iCnt == 0)
+            if(iNo % iCnt == 0)
             {
                 iSum = iSum + iCnt;
             }
         }
 
-        if((iSum == first->data) && (first->data > 0))
+        if((iSum == iNo) && (iNo > 0))
         {
-            printf("%d\t", first->data);
+            printf("%d\t", iNo);
+            iCount++;
         }
 
-        first = first->next;
+        head = head -> next;
     }
 
-    printf("\n");
+    return iCount;
 }
 
 int main()
 {
     PNODE head = NULL;
-    PNODE temp = NULL;
+    int iRet = 0;
 
-    InsertLast(&head, 11);
-    InsertLast(&head, 28);
-    InsertLast(&head, 17);
-    InsertLast(&head, 41);
-    InsertLast(&head, 6);
-    InsertLast(&head, 89);
+    InsertFirst(&head, 89);
+    InsertFirst(&head, 6);
+    InsertFirst(&head, 41);
+    InsertFirst(&head, 17);
+    InsertFirst(&head, 28);
+    InsertFirst(&head, 11);
 
     printf("Elements of Linked List:\n");
     Display(head);
 
     printf("Perfect Numbers:\n");
-    DisplayPerfect(head);
+    iRet = DisplayPerfect(head);
 
-    while(head != NULL)
-    {
-        temp = head;
-        head = head->next;
-        free(temp);
-    }
+    printf("\nTotal Perfect Numbers: %d\n", iRet);
 
     return EXIT_SUCCESS;
 }
